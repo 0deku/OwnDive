@@ -1,0 +1,89 @@
+# OwnDive Runtime Configuration
+
+brain:
+  # "vlm_stream" (works with OpenAI API & local vLLM/SGLang) or "realtime_ws"
+  backend: vlm_stream
+  model: Qwen/Qwen3-VL-32B-Instruct-FP8
+  safety_model: Qwen/Qwen3-VL-32B-Instruct-FP8
+  realtime_model: gpt-4o-realtime-preview
+  base_url: http://127.0.0.1:8000/v1
+  enable_thinking: null
+  auto_manage_server: true
+  temperature: 0.2
+  max_tokens: 1024
+  # Number of recent changed frames kept in the sliding temporal window
+  temporal_window_frames: 2
+  # Minimum interval (seconds) between model reasoning ticks
+  min_tick_interval_sec: 0.35
+
+capture:
+  monitor_index: 1
+  capture_fps: 10.0
+  target_width: 1280
+  target_height: 720
+  jpeg_quality: 88
+  diff_threshold: 1.2
+  heartbeat_sec: 1.5
+
+webrtc:
+  server_host: "0.0.0.0"
+  server_port: 8765
+  signaling_url: "http://127.0.0.1:8765/webrtc/offer"
+  video_fps: 30.0
+  preferred_codec: "H264"
+  bitrate_kbps: 2500
+  data_channel_label: "owndive-control"
+  stun_servers:
+    - "stun:stun.l.google.com:19302"
+  synthetic_video: false
+  synthetic_audio: false
+
+audio:
+  enabled: true
+  sample_rate: 16000
+  channels: 1
+  chunk_ms: 50
+  device_index: null
+  vad_energy_threshold: 0.032
+  silence_timeout_sec: 0.7
+  min_speech_sec: 0.22
+  pre_roll_sec: 0.30
+  barge_in_onset_sec: 0.18
+  # Immediately pause & flush in-flight actions when speech begins
+  barge_in_enabled: true
+  # Local Faster-Whisper STT (runs on WebRTC GPU server or local mode)
+  stt_enabled: true
+  stt_model_size: "models/faster-whisper-large-v3-turbo"
+  stt_device: auto
+  stt_compute_type: int8_float16
+  stt_beam_size: 5
+  stt_language: "zh"
+  stt_initial_prompt: "以下是普通话简体中文桌面操作指令，例如：帮我打开飞书、打开浏览器、打开记事本、搜索联系人并发送消息。"
+  stt_hotwords: "飞书 微信 浏览器 记事本 张三 你好 搜索 发送"
+
+control:
+  mouse_speed: fast
+  dry_run: false
+  human_yield_sec: 3.0
+  double_esc_window_sec: 1.0
+
+safety:
+  enabled: true
+  enable_tier2_reviewer: true
+  review_pause_enabled: true
+  review_pause_sec: 1.8
+
+overlay:
+  enabled: true
+  opacity: 0.92
+  accent_color: "#2563EB"
+  annotation_ttl_sec: 4.0
+
+feedback:
+  enabled: true
+  tts_enabled: false
+  chimes_enabled: true
+  speak_progress: false
+  speak_completion: false
+  tts_rate: 1
+  mic_echo_cooldown_sec: 0.5
